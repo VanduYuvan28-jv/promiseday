@@ -1,0 +1,339 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #9ad0ff, #f7b2d9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  overflow-y: auto;   /* THIS IS IMPORTANT */
+}
+
+h1 {
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  background: #fff;
+  color: #333;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.lock, .key, .paper {
+  width: 180px;
+  margin: 20px auto;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+.paper {
+  animation: unfold 1.2s ease forwards;
+}
+
+@keyframes unfold {
+  from { transform: scaleY(0); opacity: 0; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+.hidden {
+  display: none;
+}
+.letter {
+  position: relative;
+  width: 300px;
+  margin: 0 auto 30px;
+}
+
+.letter img {
+  width: 100%;
+  display: block;
+}
+
+.letter-text {
+  position: absolute;
+  top: 18%;
+  left: 10%;
+  width: 80%;
+
+  font-family: 'Patrick Hand', cursive;
+  font-size: 22px;
+  line-height: 1.6;
+  color: #5a3e2b;
+
+  text-align: center;
+}
+.letter {
+  position: relative;
+  width: 340px;              /* wider paper */
+  margin: 0 auto 40px;
+}
+
+.letter.long {
+  width: 360px;              /* extra space for long promise */
+}
+
+.letter img {
+  width: 100%;
+  min-height: 520px;         /* THIS is the key */
+  display: block;
+}
+
+.letter-text {
+  position: absolute;
+  top: 12%;
+  left: 8%;
+  width: 84%;
+
+  font-family: 'Patrick Hand', cursive;
+  font-size: 20px;
+  line-height: 1.7;
+  color: #5a3e2b;
+
+  text-align: left;
+}
+.long-letter {
+  width: 90%;
+  max-width: 420px;
+  min-height: 85vh;
+
+  margin: 30px auto;
+  padding: 40px 28px;
+
+  background-image: url("../assets/paper.png");
+  background-size: cover;
+  background-repeat: repeat-y;
+  background-position: top center;
+
+  border-radius: 6px;
+
+  font-family: 'Patrick Hand', cursive;
+  font-size: 21px;
+  line-height: 1.8;
+  color: #5a3e2b;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.long-letter p {
+  margin: 0;
+}
+/* Promise 5 – Full Letter */
+
+.full-letter {
+  width: 100%;
+  max-width: 900px;
+  margin: 30px auto 40px;
+  padding: 50px 40px;
+
+  background-image: url("../assets/paper.png");
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  background-position: top center;
+
+  font-family: 'Patrick Hand', cursive;
+  font-size: 22px;
+  line-height: 1.9;
+  color: #5a3e2b;
+
+  border-radius: 8px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.18);
+}
+
+.full-letter p {
+  margin: 0;
+}
+
+/* Button stays OUTSIDE letter */
+.next-btn {
+  display: block;
+  margin: 0 auto 40px;
+}
+/* Promise 5 – Simple handwritten full paper */
+
+.paper-full {
+  width: 100%;
+  max-width: 420px;
+  min-height: 85vh;
+
+  margin: 20px auto;
+  padding: 40px 25px 60px;  /* extra bottom space */
+
+  background-image: url("../assets/paper.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  font-family: 'Patrick Hand', cursive;
+  font-size: 22px;
+  line-height: 1.7;
+  color: #5a3e2b;
+
+  text-align: left;
+}
+
+/* Keep text at top-left */
+.paper-full p {
+  margin: 0;
+}
+
+/* Button below paper */
+.next-btn {
+  margin: 20px 0 60px;   /* pushes it into view */
+}
+
+.password-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #b7d9ff, #f3c6ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.password-card {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  padding: 40px 30px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  animation: popIn 0.8s ease;
+}
+
+.password-card h1 {
+  font-size: 28px;
+  color: white;
+  margin-bottom: 20px;
+}
+
+.lock-img {
+  width: 110px;
+  margin: 15px 0 25px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.password-card input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 30px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.password-card input:focus {
+  box-shadow: 0 0 15px rgba(255,255,255,0.8);
+}
+
+.password-card button {
+  padding: 12px 30px;
+  border-radius: 30px;
+  border: none;
+  font-size: 16px;
+  background: white;
+  color: #6b4eff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.password-card button:hover {
+  transform: scale(1.08);
+  background: #fdf2ff;
+}
+
+.hint {
+  margin-top: 15px;
+  font-size: 14px;
+  color: white;
+  opacity: 0.8;
+}
+
+.floating-hearts::before,
+.floating-hearts::after {
+  content: "💙 💕 💜 💖";
+  position: absolute;
+  font-size: 22px;
+  animation: floatHearts 12s linear infinite;
+  opacity: 0.6;
+}
+
+.floating-hearts::after {
+  animation-delay: 6s;
+  top: 60%;
+}
+
+@keyframes floatHearts {
+  from {
+    transform: translateY(100vh);
+  }
+  to {
+    transform: translateY(-120vh);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
